@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'eduspace.studentAccounts';
 const LOGIN_HISTORY_KEY = 'eduspace.loginHistory';
 const SESSION_KEY = 'eduspace.currentStudent';
-const LOGIN_PAGE = '../STUDENT_LOG-IN/student_log-in.html';
+const LOGIN_PAGE = 'student_log-in.html';
 const SUPERADMIN_ID = '01';
 const ITERATIONS = 120000;
 
