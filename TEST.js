@@ -233,7 +233,10 @@ async function saveAccount(event) {
     const studentId = accountIdInput.value.trim();
     const studentName = accountNameInput.value.trim();
     const selectedSection = accountSectionInput.value.trim();
-    const studentSection = selectedSection || (editingStudentId ? editingOriginalSection : '');
+    const knownSections = ['MAWD-12', 'TECHPRO-11', 'MERGE-12'];
+    const studentSection = selectedSection || (
+        editingStudentId && !knownSections.includes(editingOriginalSection) ? editingOriginalSection : ''
+    );
     const password = accountPasswordInput.value;
     const role = accountRoleInput.value;
 
@@ -257,7 +260,7 @@ async function saveAccount(event) {
             normalizeStudentId(account.studentId) !== normalizeStudentId(editingStudentId || '')
         );
         if (duplicate) {
-            showFeedback('An account with this Student ID already exists.', true);
+            showFeedback('An account with this ID already exists.', true);
             return;
         }
 
