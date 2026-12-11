@@ -1,10 +1,10 @@
 const STORAGE_KEY = 'eduspace.studentAccounts';
 const ITERATIONS = 120000;
 const SESSION_KEY = 'eduspace.currentStudent';
-const HOME_PAGE = 'STUDENT_PAGE/student_page.html';
+const HOME_PAGE = 'student_page.html';
 const LOGIN_HISTORY_KEY = 'eduspace.loginHistory';
-const ADMIN_PAGE = 'ADMIN_FIXED/admin_fixed.html';
-const SUPERADMIN_PAGE = 'TEST/TEST.html';
+const ADMIN_PAGE = 'admin_fixed.html';
+const SUPERADMIN_PAGE = 'TEST.html';
 const TEACHER_PAGE = '../TEACHER_LOG-IN/teacher_log-in.html';
 const FIXED_ACCOUNT = {
     studentId: '01',
