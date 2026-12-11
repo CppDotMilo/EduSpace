@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172554">
+    <title>EduSpace - SuperAdmin</title>
+    <link rel="stylesheet" href="TEST.css">
+    <script src="TEST.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="../LOG-IN_MODULE/LOG-IN_MODULE.html" aria-label="Return to EduSpace role selection">
+            <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
+                <rect x="2" y="2" width="38" height="38" rx="11" fill="#172554" stroke="#facc15" stroke-width="2.5" />
+                <polygon points="21,10 33,16.5 21,23 9,16.5" fill="#facc15" />
+                <path d="M13 21v7c0 2.5 3.6 4.5 8 4.5s8-2 8-4.5v-7" stroke="#fef08a" stroke-width="2.2"
+                    stroke-linecap="round" />
+            </svg>
+            <span class="brand-name">Edu<span class="gold">Space</span></span>
+        </a>
+        <div class="header-actions">
+            <span class="school-name">STI COLLEGE DAVAO</span>
+            <button id="logout-button" class="secondary-button" type="button">Log out</button>
+        </div>
+    </header>
+
+    <main id="dashboard" class="dashboard" hidden>
+        <section class="page-heading">
+            <span class="eyebrow">SUPERADMIN PORTAL</span>
+            <h1>Welcome, SuperAdmin</h1>
+            <p>Manage accounts, assign roles, and review account login history.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="accounts-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="accounts-title">Account management</h2>
+                    <p>The SuperAdmin account is fixed and cannot be changed here.</p>
+                </div>
+            </div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+            <form id="account-form" class="account-form">
+                <h3 id="form-title">Create account</h3>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="account-id">Student ID</label>
+                        <input id="account-id" name="studentId" type="text" inputmode="numeric"
+                            pattern="[0-9]+" title="Enter numbers only" required>
+                    </div>
+                    <div class="field">
+                        <label for="account-name">Name</label>
+                        <input id="account-name" name="studentName" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="account-section">Section</label>
+                        <select id="account-section" name="studentSection">
+                            <option value="">Select a section</option>
+                            <option value="MAWD-12">MAWD-12</option>
+                            <option value="TECHPRO-11">TECHPRO-11</option>
+                            <option value="MERGE-12">MERGE-12</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="account-role">Role</label>
+                        <select id="account-role" name="role" required>
+                            <option value="Student">Student</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="account-password">Password</label>
+                        <input id="account-password" name="password" type="password" autocomplete="new-password"
+                            placeholder="Required for new accounts">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="save-account" class="primary-button" type="submit">Create account</button>
+                    <button id="cancel-edit" class="secondary-button" type="button" hidden>Cancel edit</button>
+                </div>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Section</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accounts-body"></tbody>
+                </table>
+                <p id="empty-accounts" class="empty-state" hidden>No accounts have been created.</p>
+            </div>
+        </section>
+
+        <section class="panel" aria-labelledby="history-title">
+            <div class="section-heading">
+                <div>
+                    <h2 id="history-title">Login history</h2>
+                    <p>Successful logins are listed here. SuperAdmin logins are excluded.</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Logged in</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+                <p id="empty-history" class="empty-state" hidden>No account logins have been recorded.</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
